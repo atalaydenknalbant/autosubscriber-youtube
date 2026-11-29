@@ -5,7 +5,7 @@
 ![Made with JavaScript](https://img.shields.io/badge/Made%20with-JavaScript-F7DF1E)
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=atalaydenknalbant/autosubscriber-youtube)
 
-A JavaScript desktop app for Windows built with Electron, Svelte, and Selenium WebDriver.
+Autosubscriber is a Windows app that automates video watching, YouTube likes and channel subscriptions, and website visits on supported exchange sites.
 
 ## Getting Started
 
