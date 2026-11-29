@@ -1,8 +1,0 @@
-selenium==4.46.0
-undetected_chromedriver==3.5.5
-transformers==5.13.0
-mistral-common==1.11.5
-torch==2.13.0
-torchvision==0.28.0
-opencv-python== 5.0.0.93
-timm>=1.0.27

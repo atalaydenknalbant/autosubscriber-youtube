@@ -1,0 +1,102 @@
+{
+  "name": "autosubscriber-app",
+  "version": "4.0.0",
+  "description": "Portable JavaScript Autosubscriber desktop control center",
+  "author": "Atalay Denknalbant",
+  "main": "electron-dist/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && node scripts/fix-static-paths.mjs",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:automation": "tsc -p tsconfig.automation.json",
+    "test:automation": "node --import tsx --test automation/tests/*.test.ts",
+    "worker:dev": "tsx automation/worker.ts",
+    "desktop:code": "node scripts/build-electron.mjs",
+    "extension:viewtrader": "node scripts/package-chrome-extension.mjs viewtrader",
+    "extension:ublock": "node scripts/package-chrome-extension.mjs ublock-origin-lite",
+    "desktop:dev": "npm run desktop:code && electron .",
+    "loader:build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-loader.ps1",
+    "desktop:build": "npm run build && npm run desktop:code && npm run loader:build && node scripts/install-portable-template.mjs && electron-builder --win portable",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
+  },
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.0",
+    "@techstark/opencv-js": "^5.0.0-release.1",
+    "selenium-webdriver": "^4.49.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.10",
+    "@sveltejs/kit": "^2.65.1",
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "@types/node": "^26.6.2",
+    "@types/selenium-webdriver": "^4.35.7",
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.28.2",
+    "lucide-svelte": "^1.0.1",
+    "svelte": "^5.56.3",
+    "svelte-check": "^4.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "onnxruntime-node@1.30.0": true,
+    "protobufjs@7.6.6": true,
+    "electron@44.4.3": true
+  },
+  "build": {
+    "appId": "com.atalaydenknalbant.autosubscriber",
+    "productName": "Autosubscriber App",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "build/**/*",
+      "electron-dist/**/*",
+      "static/**/*",
+      "config.default.ini",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*",
+      "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*",
+      "!node_modules/onnxruntime-web/**/*",
+      "!node_modules/selenium-webdriver/bin/linux-arm64/**/*",
+      "!node_modules/selenium-webdriver/bin/linux-x86_64/**/*",
+      "!node_modules/selenium-webdriver/bin/macos/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**/*",
+      "node_modules/sharp/**/*",
+      "node_modules/selenium-webdriver/bin/windows/selenium-manager.exe"
+    ],
+    "extraResources": [
+      {
+        "from": "extensions",
+        "to": "extensions",
+        "filter": ["viewtrader/**/*", "viewtrader.crx", "viewtrader-integrity.json", "ublock-origin-lite/**/*", "ublock-origin-lite.crx", "ublock-origin-lite-integrity.json", "ublock-origin-lite-LICENSE.txt", "NOTICE.txt"]
+      },
+      {
+        "from": "electron/loader/AutosubscriberLoader.exe",
+        "to": "AutosubscriberLoader.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "electron/icons/icon.ico",
+      "artifactName": "AutosubscriberApp-${version}-portable.${ext}"
+    },
+    "portable": {
+      "warningsAsErrors": false
+    }
+  }
+}

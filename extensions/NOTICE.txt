@@ -1,0 +1,23 @@
+Viewtrader extension 3.0.3
+Publisher: Viewtrader
+Official source: https://chromewebstore.google.com/detail/viewtrader/iggdbnnianeainhgjgabdjnlmbcdgajf
+
+The CRX was supplied by the user. Its CRX3 signature and extension ID were verified.
+The original CRX is retained as viewtrader.crx. JavaScript and other extension
+assets are unchanged. The unpacked manifest contains the CRX public key so Chrome
+retains the official extension ID. Chrome Web Store packaging metadata is omitted
+from the unpacked directory.
+
+This is third party software, separate from the project's own source license.
+No redistribution license was supplied. This notice does not grant redistribution
+rights. The font license provided by the publisher is retained with the assets.
+
+uBlock Origin Lite 2026.1021.1354
+Publisher: Raymond Hill / uBlockOrigin
+Official source: https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh
+Source code: https://github.com/uBlockOrigin/uBOL-home/tree/2026.1021.1354
+License: GNU GPL version 3 or later. See ublock-origin-lite-LICENSE.txt.
+
+The official Chrome package signature was verified. The public key was added to
+the unpacked manifest to preserve its ID. Publisher code, permissions and rulesets
+are unchanged. It is loaded only in the application's Viewtrader browser profile.
