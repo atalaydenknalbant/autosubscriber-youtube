@@ -34,7 +34,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@types/node": "^26.6.2",
     "@types/selenium-webdriver": "^4.35.7",
-    "electron": "^44.4.3",
+    "electron": "^44.9.1",
     "electron-builder": "^26.15.3",
     "esbuild": "^0.28.2",
     "lucide-svelte": "^1.0.1",
